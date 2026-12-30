@@ -1,0 +1,29 @@
+[
+  {
+    "id": "10000000-0000-4000-8000-000000000111",
+    "source": 0,
+    "name": "Review sample notes",
+    "category": "Learning",
+    "color": "purple",
+    "due": "2026-12-14",
+    "status": "In progress"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000112",
+    "source": 0,
+    "name": "Sketch a prototype",
+    "category": "Project",
+    "color": "blue",
+    "due": "2026-12-15",
+    "status": "Not started"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000113",
+    "source": 0,
+    "name": "Plan next week",
+    "category": "Personal",
+    "color": "gray",
+    "status": "Not started",
+    "due": null
+  }
+]

@@ -1,0 +1,47 @@
+import AppKit
+let dir = CommandLine.arguments[1]
+for scale in [1,2] {
+    for n in [16,32,128,256,512] {
+        let size = n * scale
+        let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:size,pixelsHigh:size,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0)!
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep:rep)
+        let t = AffineTransform(scale:CGFloat(size)/1024)
+        (t as NSAffineTransform).concat()
+        let path = NSBezierPath(roundedRect:NSRect(x:92,y:92,width:840,height:840),xRadius:188,yRadius:188)
+        NSGradient(starting:NSColor(srgbRed:0.17,green:0.27,blue:0.31,alpha:1),ending:NSColor(srgbRed:0.05,green:0.07,blue:0.12,alpha:1))!.draw(in:path,angle:-60)
+        let mint = NSColor(srgbRed:0.55,green:0.94,blue:0.81,alpha:1)
+        func line(_ pts:[NSPoint],_ color:NSColor, width:CGFloat){
+            color.setStroke()
+            let p = NSBezierPath()
+            p.lineWidth = width
+            p.lineCapStyle = .round
+            p.lineJoinStyle = .round
+            p.move(to:pts[0])
+            for pt in pts.dropFirst(){p.line(to:pt)}
+            p.stroke()
+        }
+        for y:CGFloat in [344,512,680] {
+            let color = y == 680 ? mint : NSColor.white.withAlphaComponent(0.9)
+            line([NSPoint(x:444,y:y),NSPoint(x:y == 344 ? 668 : 762,y:y)],color,width:56)
+            if y == 680 {
+                line([NSPoint(x:243,y:682),NSPoint(x:285,y:641),NSPoint(x:362,y:725)],mint,width:42)
+            } else {
+                let p = NSBezierPath(ovalIn:NSRect(x:259,y:y-42,width:84,height:84))
+                p.lineWidth = 26
+                color.setStroke()
+                p.stroke()
+            }
+        }
+        NSGraphicsContext.restoreGraphicsState()
+        let name = "/icon_\(n)x\(n)" + (scale == 2 ? "@2x" : "") + ".png"
+        try rep.representation(using:.png,properties:[:])!.write(to:URL(fileURLWithPath:dir+name))
+    }
+}
+func uint(_ n:Int)->Data { var v = UInt32(n).bigEndian;return Data(bytes:&v,count:4) }
+var entries = Data()
+for (key,file) in [("icp4","16x16"),("icp5","32x32"),("icp6","32x32@2x"),("ic07","128x128"),("ic08","256x256"),("ic09","512x512"),("ic10","512x512@2x"),("ic11","16x16@2x"),("ic12","32x32@2x"),("ic13","128x128@2x"),("ic14","256x256@2x")] {
+    let data = try Data(contentsOf:URL(fileURLWithPath:dir+"/icon_"+file+".png"))
+    entries += Data(key.utf8)+uint(8+data.count)+data
+}
+try (Data("icns".utf8)+uint(entries.count+8)+entries).write(to:URL(fileURLWithPath:CommandLine.arguments[2]))

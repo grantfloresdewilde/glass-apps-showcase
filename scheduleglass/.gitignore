@@ -1,0 +1,13 @@
+*.app
+*.xcarchive
+*.dSYM
+*.log
+.env
+.env.*
+*.pem
+*.p12
+*.key
+.build/
+.DS_Store
+open.json
+widget.json

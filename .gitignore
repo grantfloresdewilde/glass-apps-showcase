@@ -1,0 +1,12 @@
+*.app
+*.log
+*.pem
+*.p12
+*.key
+.env
+.env.*
+.DS_Store
+__pycache__/
+**/demo-renders/
+**/open.json
+**/widget.json
