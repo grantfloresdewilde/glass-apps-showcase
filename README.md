@@ -42,6 +42,10 @@ flowchart LR
 
 Requires Apple silicon, macOS 15 or newer and Apple Command Line Tools providing `swiftc` and the macOS SDK. Build from each app directory with `zsh Build.command`. This produces a separate ad hoc-signed showcase bundle, without replacing any existing installed application. Use Finder or `open TaskglassShowcase.app` / `open ScheduleglassShowcase.app` to launch. No account or token is needed in demo mode. See the individual READMEs for more detail.
 
-Run the cross-platform source/packaging checks from the repository root with `python3 tests/check_showcase.py`. On macOS, each app's `Tests/Test.command` runs native fixtures (no live cloud accounts). This public snapshot was reviewed and its shell, config, mock-data and safety checks executed on Linux; Apple native builds, native tests and live integrations have not been run for this snapshot.
+Run the cross-platform source/packaging checks from the repository root with `python3 tests/check_showcase.py` ([check script](tests/check_showcase.py)). **Verified December 30, 2026: 8/8 Linux static/source, packaging and safety checks passed**, including shell syntax, fictional fixtures, offline guards, bundle isolation and identifier checks. On macOS, each app's `Tests/Test.command` runs native fixtures (no live cloud accounts). Apple native builds, native tests and live integrations have not been run for this snapshot.
+
+The next validation step is to build the isolated showcase bundles on macOS, run their native fixture tests, launch with fictional data, and capture the actual demo panels and widgets without accessing real calendars or tasks.
 
 The production design was adapted for a portfolio example: it is a source showcase, not a signed or notarized public release. No third-party assets are bundled; icons and appearance use Apple native frameworks. No open-source license is granted by this repository.
+
+Grant Flores-DeWilde · [Engineering portfolio](https://grantfloresdewilde.github.io/).
